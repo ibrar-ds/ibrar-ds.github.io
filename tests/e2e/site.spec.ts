@@ -18,7 +18,7 @@ for (const width of widths)
     await expect(page.locator("h1")).toHaveText("Ibrar Ahmad");
     const portrait = page.getByRole("img", { name: "Ibrar Ahmad" });
     await expect(portrait).toBeVisible();
-    await expect(portrait).toHaveAttribute("src", "/ibrar-ahmad-centered.webp");
+    await expect(portrait).toHaveAttribute("src", "/ibrar-ahmad-hoodie.webp");
     await expect(portrait).toHaveJSProperty("naturalWidth", 1000);
     await expect(portrait).toHaveJSProperty("naturalHeight", 1100);
     await expect(page.locator("header")).toHaveCSS("position", "sticky");
