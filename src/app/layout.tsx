@@ -1,3 +1,4 @@
+import "./hero.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import { profile } from "@/content/profile";

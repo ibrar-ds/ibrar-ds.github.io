@@ -1,9 +1,37 @@
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
+import Plot from "@/components/Plot";
 export default function Home() {
   return (
-    <section className="wrap" id="home">
-      <h1>{profile.name}</h1>
-      {profile.role}
-    </section>
+    <div className="wrap">
+      <section id="home" className="hero grid12">
+        <div>
+          <h1>{profile.name}</h1>
+          <div className="role">{profile.role}</div>
+          <p>
+            I build tools that help retailers spot customers at risk of leaving
+            and plan for shifts in demand.
+          </p>
+          <div className="actions">
+            <a className="btn primary" href="#about">
+              About me <ArrowDownRight size={18} />
+            </a>
+            <a className="btn" href={profile.github}>
+              GitHub <ArrowUpRight size={18} />
+            </a>
+          </div>
+        </div>
+        <Plot />
+      </section>
+      <section className="block" id="about">
+        <h2>About me</h2>
+        <p>
+          I’m interested in the decisions people make with a prediction. In my
+          retail work, I compare models across time and look at the cost of both
+          missed customers and unnecessary outreach. My goal is to make those
+          trade-offs easy to see.
+        </p>
+      </section>
+    </div>
   );
 }

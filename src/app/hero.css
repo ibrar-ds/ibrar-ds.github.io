@@ -1,0 +1,154 @@
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+.hero {
+  padding: clamp(54px, 7vw, 108px) 0;
+}
+.hero > div,
+.hero > figure {
+  grid-column: span 6;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  letter-spacing: -0.052em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(46px, 6.4vw, 86px);
+}
+.role {
+  font-size: clamp(30px, 3.7vw, 50px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  margin: 8px 0 24px;
+}
+p {
+  color: var(--muted);
+  max-width: 60ch;
+}
+.hero p {
+  font-size: clamp(17px, 1.5vw, 20px);
+  max-width: 43ch;
+}
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.btn {
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 13px 21px;
+  border-radius: 9px;
+  gap: 14px;
+}
+.primary,
+.primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.plot {
+  background: #0c2234;
+  border-radius: 20px;
+  padding: 6%;
+  color: #d3e6ed;
+  box-shadow: 0 16px 44px #052a3914;
+}
+.plot figcaption,
+.plot small,
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px/1.6 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.plot small {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-weight: 400;
+  color: #bed0db;
+  justify-content: space-between;
+}
+.plot svg {
+  margin: 16px 0;
+  width: 100%;
+}
+.plot figcaption:before,
+.eyebrow:before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+}
+.plot figcaption {
+  color: #6de2ca;
+}
+.block {
+  padding: 72px 0;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: clamp(34px, 4vw, 52px);
+  margin-bottom: 32px;
+}
+h3 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin-bottom: 16px;
+}
+.eyebrow {
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+@media (max-width: 900px) {
+  .grid12 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid12 > * {
+    grid-column: 1/-1 !important;
+  }
+  .hero {
+    gap: 44px;
+  }
+  .plot {
+    width: 100%;
+    max-width: 580px;
+  }
+  .block {
+    padding: 48px 0;
+  }
+}
+@media (max-width: 450px) {
+  .btn {
+    padding: 12px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .plot small {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plot {
+    animation: enter 0.2s ease-out;
+  }
+  @keyframes enter {
+    from {
+      transform: translateY(6px);
+      opacity: 0.7;
+    }
+  }
+}
