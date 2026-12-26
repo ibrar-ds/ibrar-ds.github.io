@@ -12,11 +12,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: init }} />
       </head>
       <body id="top">
-        <a className="skip" href="#main">
+        <a tabIndex={0} className="skip" href="#main">
           Skip to content
         </a>
         <Header />
-        <main id="main">{children}</main>
+        <main tabIndex={-1} id="main">
+          {children}
+        </main>
         <footer className="wrap flex flex-wrap gap-6 justify-between items-center">
           <span>
             © {new Date().getFullYear()} {profile.name}

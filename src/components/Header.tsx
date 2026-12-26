@@ -42,6 +42,7 @@ export default function Header() {
     >
       <div className="wrap flex gap-4 items-center">
         <Link
+          tabIndex={0}
           className="brand mr-auto"
           href="/#home"
           aria-label="IA · Ibrar Ahmad home"
@@ -56,13 +57,17 @@ export default function Header() {
           aria-controls="navigation"
           aria-label="Menu"
           aria-expanded={open}
-          onClick={() => set(!open)}
+          onClick={(event) => {
+            event.currentTarget.focus();
+            set(!open);
+          }}
         >
           {open ? <X /> : <Menu />}
         </button>
         <nav id="navigation" className={open ? "open" : ""}>
           {links.map((l) => (
             <a
+              tabIndex={0}
               key={l}
               aria-current={active === l.toLowerCase() ? "location" : undefined}
               href={"/#" + l.toLowerCase()}
