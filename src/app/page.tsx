@@ -1,3 +1,4 @@
+import Work from "@/features/Work";
 import Skills from "@/components/Skills";
 import Playground from "@/features/Playground";
 import "./work.css";
@@ -40,6 +41,7 @@ export default function Home() {
         </p>
       </section>
       <Skills />
+      <Work />
     </div>
   );
 }
