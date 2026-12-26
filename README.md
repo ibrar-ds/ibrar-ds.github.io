@@ -1,5 +1,7 @@
 # Ibrar Ahmad | Data Scientist
 
+[View the live portfolio](https://ibrar-ds.github.io/)
+
 ![Next.js](https://img.shields.io/badge/Next.js-16-102437) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-006B63) ![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-102437)
 
 A static portfolio about retail forecasting, churn classification and graph search. Read the RetainIQ and SmartCampusAgent case studies or use the threshold explorer to see how a cutoff changes precision and recall. The explorer uses synthetic examples and runs in the browser.
