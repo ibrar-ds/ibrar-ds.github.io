@@ -44,7 +44,7 @@ export default function Header() {
         <Link
           className="brand mr-auto"
           href="/#home"
-          aria-label="Ibrar Ahmad home"
+          aria-label="IA · Ibrar Ahmad home"
           onClick={() => set(false)}
         >
           IA

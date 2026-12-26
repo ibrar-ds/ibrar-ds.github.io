@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "http-server out -p 4173 -a 127.0.0.1 -c-1",
     "test": "vitest run tests/unit",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && node scripts/export.mjs",
+    "test:e2e": "playwright test --project=chromium"
   },
   "dependencies": {
     "next": "latest",
@@ -34,7 +35,6 @@
     "@testing-library/react": "latest",
     "@testing-library/dom": "latest",
     "@playwright/test": "latest",
-    "@axe-core/playwright": "latest",
-    "cheerio": "latest"
+    "@axe-core/playwright": "latest"
   }
 }
