@@ -1,3 +1,5 @@
+import { vi } from "vitest";
+vi.mock("motion/react", () => ({ useInView: () => false }));
 import { test, expect } from "vitest";
 import { fireEvent, render } from "@testing-library/react";
 import { classify, percent } from "@/lib/model";

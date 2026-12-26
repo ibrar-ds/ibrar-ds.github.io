@@ -162,3 +162,28 @@ nav {
     padding: 12px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  a,
+  button {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 960px) {
+  nav {
+    gap: 16px;
+  }
+}
+button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}

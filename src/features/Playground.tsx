@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useInView } from "motion/react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { samples, classify, percent } from "@/lib/model";
 import { RotateCcw } from "lucide-react";
@@ -8,6 +9,8 @@ const Chart = dynamic(() => import("./Chart"), {
   loading: () => <p>Counts are shown in the table.</p>,
 });
 export default function Playground() {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref, { once: true, margin: "180px" });
   const [threshold, set] = useState(0.5);
   const result = classify(samples, threshold);
   const { tp, tn, fp, fn, precision, recall } = result;
@@ -70,8 +73,8 @@ export default function Playground() {
             </tbody>
           </table>
         </div>
-        <div aria-hidden="true" className="col-span-6 h-60 min-w-0">
-          <Chart values={[tp, fp, tn, fn]} />
+        <div ref={ref} aria-hidden="true" className="col-span-6 h-60 min-w-0">
+          {visible && <Chart values={[tp, fp, tn, fn]} />}
         </div>
       </div>
       <p className="mt-6">
