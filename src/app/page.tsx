@@ -1,3 +1,4 @@
+import Playground from "@/features/Playground";
 import "./work.css";
 import Gallery from "@/features/Gallery";
 import { projects } from "@/content/projects";
@@ -27,6 +28,7 @@ export default function Home() {
         <Plot />
       </section>
       <Gallery items={projects} />
+      <Playground />
       <section className="block" id="about">
         <h2>About me</h2>
         <p>
