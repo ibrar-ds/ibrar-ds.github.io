@@ -45,15 +45,22 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <Image
-          className="portrait"
-          src="/ibrar-ahmad-workspace.webp"
-          width={1122}
-          height={1402}
-          alt="Ibrar Ahmad"
-          preload
-          unoptimized
-        />
+        <picture className="portrait">
+          <source
+            type="image/avif"
+            sizes="(max-width: 400px) 90vw, (max-width: 900px) 360px, 420px"
+            srcSet="/ibrar-ahmad-480.avif 480w, /ibrar-ahmad-720.avif 720w, /ibrar-ahmad-960.avif 960w"
+          />
+          <Image
+            src="/ibrar-ahmad-workspace.webp"
+            width={1122}
+            height={1402}
+            alt="Ibrar Ahmad"
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+          />
+        </picture>
       </section>
       <Gallery items={projects} />
       <Playground />

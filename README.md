@@ -26,6 +26,7 @@ Open http://127.0.0.1:4173/ for the static export. Use `npm run dev` for live ed
 
 Next.js App Router renders React pages with TypeScript, Tailwind CSS and local styles. Lucide supplies icons. Motion defers the interactive Recharts view. See [architecture](docs/architecture.md) and [design](docs/design.md).
 
+- Keep the full-resolution WebP as the fallback. Export matching 480, 720 and 960 pixel wide AVIF variants below 100 KB each when replacing the portrait.
 - Update the identity and canonical root in src/content/profile.ts. If moving domains, change the expected origin in scripts/export.mjs and check sitemap, canonical URLs, social image and Pages settings together.
 - Add a reviewed record with a unique slug in src/content/projects.ts. Include limitations and link to evidence. Static routes and metadata follow the published list. Keep drafts out of public history. Review [content guidance](docs/content.md).
 - Refresh allowed language labels with `node scripts/refresh.mjs` and inspect the diff. The site builds offline after dependency installation.

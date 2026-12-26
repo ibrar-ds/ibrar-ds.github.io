@@ -34,6 +34,16 @@ for (const route of [
     assert(doc.title && !titles.has(doc.title));
     titles.add(doc.title);
   }
+  if (route === "/") {
+    const variants = $('picture source[type="image/avif"]')[0]
+      .getAttribute("srcset")
+      .split(",");
+    assert.equal(variants.length, 3);
+    for (const variation of variants) {
+      const [file] = variation.trim().split(" ");
+      assert(readFileSync("out" + file).length < 100000, file);
+    }
+  }
   for (const el of $("[href],[src]")) {
     const target = el.getAttribute("href") ?? el.getAttribute("src");
     const url = new URL(target, root + route);

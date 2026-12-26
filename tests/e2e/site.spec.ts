@@ -18,9 +18,18 @@ for (const width of widths)
     await expect(page.locator("h1")).toHaveText("Ibrar Ahmad");
     const portrait = page.getByRole("img", { name: "Ibrar Ahmad" });
     await expect(portrait).toBeVisible();
-    await expect(portrait).toHaveAttribute("src", "/ibrar-ahmad-workspace.webp");
-    await expect(portrait).toHaveJSProperty("naturalWidth", 1122);
-    await expect(portrait).toHaveJSProperty("naturalHeight", 1402);
+    await expect(portrait).toHaveAttribute(
+      "src",
+      "/ibrar-ahmad-workspace.webp",
+    );
+    await expect(portrait).toHaveAttribute("width", "1122");
+    await expect(portrait).toHaveAttribute("height", "1402");
+    await expect(portrait).toHaveAttribute("fetchpriority", "high");
+    const source = await portrait.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return new URL(image.currentSrc).pathname;
+    });
+    expect(source).toMatch(/^\/ibrar-ahmad-(480|720|960)\.avif$/);
     await expect(page.locator("header")).toHaveCSS("position", "sticky");
     await page.keyboard.press("Tab");
     await expect(page.getByText("Skip to content")).toBeFocused();
@@ -43,10 +52,9 @@ for (const width of widths)
     await page.getByRole("button", { name: "Reset" }).click();
     await expect(slider).toHaveValue("0.5");
     await expect(page.locator(".recharts-surface").first()).toBeVisible();
-    await expect(page.locator('#contact a[href*="github.com"]')).toHaveAttribute(
-      "href",
-      "https://github.com/ibrar-ds",
-    );
+    await expect(
+      page.locator('#contact a[href*="github.com"]'),
+    ).toHaveAttribute("href", "https://github.com/ibrar-ds");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);

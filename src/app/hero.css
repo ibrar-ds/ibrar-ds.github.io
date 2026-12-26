@@ -120,14 +120,10 @@ h3 {
     gap: 8px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .portrait {
-    animation: enter 0.2s ease-out;
-  }
-  @keyframes enter {
-    from {
-      transform: translateY(6px);
-      opacity: 0.7;
-    }
-  }
+.portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: inherit;
+  aspect-ratio: 1122 / 1402;
 }
