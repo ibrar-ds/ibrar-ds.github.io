@@ -16,7 +16,10 @@ for (const width of widths)
     expect((await page.goto("/"))?.status()).toBe(200);
     await expect(page).toHaveTitle("Ibrar Ahmad | Data Scientist");
     await expect(page.locator("h1")).toHaveText("Ibrar Ahmad");
-    await expect(page.locator(".plot svg")).toBeVisible();
+    const portrait = page.getByRole("img", { name: "Ibrar Ahmad" });
+    await expect(portrait).toBeVisible();
+    await expect(portrait).toHaveJSProperty("naturalWidth", 1000);
+    await expect(portrait).toHaveJSProperty("naturalHeight", 1100);
     await expect(page.locator("header")).toHaveCSS("position", "sticky");
     await page.keyboard.press("Tab");
     await expect(page.getByText("Skip to content")).toBeFocused();

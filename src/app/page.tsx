@@ -12,7 +12,7 @@ import Gallery from "@/features/Gallery";
 import { projects } from "@/content/projects";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
-import Plot from "@/components/Plot";
+import Image from "next/image";
 export default function Home() {
   return (
     <div className="wrap">
@@ -37,7 +37,15 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <Plot />
+        <Image
+          className="portrait"
+          src="/ibrar-ahmad.webp"
+          width={1000}
+          height={1100}
+          alt="Ibrar Ahmad"
+          preload
+          unoptimized
+        />
       </section>
       <Gallery items={projects} />
       <Playground />
