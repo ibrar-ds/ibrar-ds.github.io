@@ -39,9 +39,9 @@ export default function Home() {
         </div>
         <Image
           className="portrait"
-          src="/ibrar-ahmad-hoodie.webp"
-          width={1000}
-          height={1100}
+          src="/ibrar-ahmad-workspace.webp"
+          width={1122}
+          height={1402}
           alt="Ibrar Ahmad"
           preload
           unoptimized
