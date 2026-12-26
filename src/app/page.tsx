@@ -1,3 +1,6 @@
+import "./work.css";
+import Gallery from "@/features/Gallery";
+import { projects } from "@/content/projects";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import Plot from "@/components/Plot";
@@ -13,8 +16,8 @@ export default function Home() {
             and plan for shifts in demand.
           </p>
           <div className="actions">
-            <a className="btn primary" href="#about">
-              About me <ArrowDownRight size={18} />
+            <a className="btn primary" href="#projects">
+              View projects <ArrowDownRight size={18} />
             </a>
             <a className="btn" href={profile.github}>
               GitHub <ArrowUpRight size={18} />
@@ -23,6 +26,7 @@ export default function Home() {
         </div>
         <Plot />
       </section>
+      <Gallery items={projects} />
       <section className="block" id="about">
         <h2>About me</h2>
         <p>
