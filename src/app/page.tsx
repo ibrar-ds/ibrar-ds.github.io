@@ -1,3 +1,8 @@
+import { meta, person } from "@/lib/seo";
+export const metadata = meta(
+  "Ibrar Ahmad | Data Scientist",
+  "Explore Ibrar Ahmad’s work in retail analytics, churn prediction and graph search, and experiment with a classification threshold.",
+);
 import Contact from "@/features/Contact";
 import Work from "@/features/Work";
 import Skills from "@/components/Skills";
@@ -11,6 +16,10 @@ import Plot from "@/components/Plot";
 export default function Home() {
   return (
     <div className="wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: person }}
+      />
       <section id="home" className="hero grid12">
         <div>
           <h1>{profile.name}</h1>

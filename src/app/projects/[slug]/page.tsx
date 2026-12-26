@@ -1,3 +1,4 @@
+import { meta } from "@/lib/seo";
 import "../../work.css";
 import Link from "next/link";
 import { projects } from "@/content/projects";
@@ -42,5 +43,13 @@ export default async function Case(props: Props) {
         View source <ArrowUpRight size={18} />
       </a>
     </article>
+  );
+}
+export async function generateMetadata(props: Props) {
+  const p = await study(props);
+  return meta(
+    p.title + " | Ibrar Ahmad",
+    p.summary,
+    "projects/" + p.slug + "/",
   );
 }
