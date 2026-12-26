@@ -39,7 +39,7 @@ export default function Home() {
         </div>
         <Image
           className="portrait"
-          src="/ibrar-ahmad.webp"
+          src="/ibrar-ahmad-office.webp"
           width={1000}
           height={1100}
           alt="Ibrar Ahmad"
