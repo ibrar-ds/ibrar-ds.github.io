@@ -1,0 +1,31 @@
+{
+  "name": "ibrar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "preview": "http-server out -p 4173 -a 127.0.0.1 -c-1"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest",
+    "motion": "latest",
+    "recharts": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/node": "^26",
+    "eslint": "^9",
+    "eslint-config-next": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/postcss": "latest",
+    "http-server": "14.1.1"
+  }
+}
