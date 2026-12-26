@@ -1,1 +1,1 @@
-export const links = ["Home", "Projects", "Playground", "About"];
+export const links = ["Home", "Projects", "Playground", "About", "Skills"];

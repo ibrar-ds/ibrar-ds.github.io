@@ -1,3 +1,4 @@
+import Skills from "@/components/Skills";
 import Playground from "@/features/Playground";
 import "./work.css";
 import Gallery from "@/features/Gallery";
@@ -38,6 +39,7 @@ export default function Home() {
           trade-offs easy to see.
         </p>
       </section>
+      <Skills />
     </div>
   );
 }
