@@ -32,8 +32,16 @@ export default function Home() {
             <a className="btn primary" href="#projects">
               View projects <ArrowDownRight size={18} />
             </a>
-            <a className="btn" href={profile.github}>
+            <a className="btn" href="#resume">
+              Resume <ArrowDownRight size={18} />
+            </a>
+          </div>
+          <div className="flex gap-6 mt-6 text-base font-semibold">
+            <a href={profile.github}>
               GitHub <ArrowUpRight size={18} />
+            </a>
+            <a href={profile.linkedin}>
+              LinkedIn <ArrowUpRight size={18} />
             </a>
           </div>
         </div>
@@ -60,7 +68,7 @@ export default function Home() {
       </section>
       <Skills />
       <Work />
-      <Contact />
+      <Contact cv />
     </div>
   );
 }

@@ -20,3 +20,4 @@ PromptKit/
 secrets/
 .npmrc
 *.pdf
+!public/ibrar-ahmad-cv.pdf

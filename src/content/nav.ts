@@ -4,5 +4,6 @@ export const links = [
   "Playground",
   "About",
   "Skills",
+  "Resume",
   "Contact",
 ];

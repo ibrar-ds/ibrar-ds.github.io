@@ -43,7 +43,7 @@ for (const width of widths)
     await page.getByRole("button", { name: "Reset" }).click();
     await expect(slider).toHaveValue("0.5");
     await expect(page.locator(".recharts-surface").first()).toBeVisible();
-    await expect(page.locator("#contact a")).toHaveAttribute(
+    await expect(page.locator('#contact a[href*="github.com"]')).toHaveAttribute(
       "href",
       "https://github.com/ibrar-ds",
     );

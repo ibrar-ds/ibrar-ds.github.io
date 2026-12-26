@@ -23,6 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
+          <a href={profile.linkedin}>LinkedIn</a>
           <a href={profile.github}>GitHub</a>
           <a href="#top">
             Back to top <ArrowUp size={16} />

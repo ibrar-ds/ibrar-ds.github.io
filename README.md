@@ -29,7 +29,7 @@ Next.js App Router renders React pages with TypeScript, Tailwind CSS and local s
 - Update the identity and canonical root in src/content/profile.ts. If moving domains, change the expected origin in scripts/export.mjs and check sitemap, canonical URLs, social image and Pages settings together.
 - Add a reviewed record with a unique slug in src/content/projects.ts. Include limitations and link to evidence. Static routes and metadata follow the published list. Keep drafts out of public history. Review [content guidance](docs/content.md).
 - Refresh allowed language labels with `node scripts/refresh.mjs` and inspect the diff. The site builds offline after dependency installation.
-- Keep the navigation list aligned with visible sections. Review public PDF contents and metadata before explicitly adding public/ibrar-ahmad-cv.pdf, enabling the Contact component’s cv property and adding a Resume link. Verify viewing and downloading on mobile.
+- Keep the navigation list aligned with visible sections. Review CV contents and metadata before replacing public/ibrar-ahmad-cv.pdf. The contact form supports copying a draft to LinkedIn. Pass an approved public email to Contact to enable mailto drafts. Verify downloads on mobile.
 - Run npm audit and review compatibility before upgrading locked dependencies.
 
 ## Release

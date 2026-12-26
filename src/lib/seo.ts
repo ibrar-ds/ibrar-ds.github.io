@@ -25,5 +25,5 @@ export const person = JSON.stringify({
   name: profile.name,
   jobTitle: profile.role,
   url: site,
-  sameAs: [profile.github],
+  sameAs: [profile.github, profile.linkedin],
 }).replace(/</g, "\\u003c");
