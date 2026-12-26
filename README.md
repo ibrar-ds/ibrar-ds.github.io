@@ -26,11 +26,11 @@ Open http://127.0.0.1:4173/ for the static export. Use `npm run dev` for live ed
 
 Next.js App Router renders React pages with TypeScript, Tailwind CSS and local styles. Lucide supplies icons. Motion defers the interactive Recharts view. See [architecture](docs/architecture.md) and [design](docs/design.md).
 
-- Keep the full-resolution WebP as the fallback. Export matching 480, 720 and 960 pixel wide AVIF variants below 100 KB each when replacing the portrait.
+- Keep the full-resolution WebP as the fallback. Export matching 480, 720 and 960 pixel wide AVIF and WebP variants below 100 KB each when replacing the portrait.
 - Update the identity and canonical root in src/content/profile.ts. If moving domains, change the expected origin in scripts/export.mjs and check sitemap, canonical URLs, social image and Pages settings together.
 - Add a reviewed record with a unique slug in src/content/projects.ts. Include limitations and link to evidence. Static routes and metadata follow the published list. Keep drafts out of public history. Review [content guidance](docs/content.md).
 - Refresh allowed language labels with `node scripts/refresh.mjs` and inspect the diff. The site builds offline after dependency installation.
-- Keep the navigation list aligned with visible sections. Review CV contents and metadata before replacing public/ibrar-ahmad-cv.pdf. The contact form supports copying a draft to LinkedIn. Pass an approved public email to Contact to enable mailto drafts. Verify downloads on mobile.
+- Keep the navigation list aligned with visible sections. Review CV contents and metadata before replacing public/ibrar-ahmad-cv.pdf. The contact form supports copying a draft to LinkedIn. Set the optional email in src/content/background.ts to enable mailto drafts. The same file holds school and college, credentials and work history. Blank lists stay hidden. Review every field before committing it. Verify downloads on mobile.
 - Run npm audit and review compatibility before upgrading locked dependencies.
 
 ## Release

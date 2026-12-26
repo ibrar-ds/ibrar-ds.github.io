@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const widths = [320, 375, 390, 425, 768, 1024, 1280, 1440, 1920];
 for (const width of widths)
-  test("layout " + width, async ({ page }) => {
+  test("layout " + width, async ({ page, browserName }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
@@ -29,7 +29,9 @@ for (const width of widths)
       await image.decode();
       return new URL(image.currentSrc).pathname;
     });
-    expect(source).toMatch(/^\/ibrar-ahmad-(480|720|960)\.avif$/);
+    if (browserName === "webkit")
+      expect(source).toMatch(/^\/ibrar-ahmad-(480|720|960)\.(webp|avif)$/);
+    else expect(source).toMatch(/^\/ibrar-ahmad-(480|720|960)\.avif$/);
     await expect(page.locator("header")).toHaveCSS("position", "sticky");
     await page.keyboard.press("Tab");
     await expect(page.getByText("Skip to content")).toBeFocused();

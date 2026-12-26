@@ -1,3 +1,4 @@
+import { background, type Position } from "@/content/background";
 import { ChartSpline, Database, Network } from "lucide-react";
 import { credential, type Credential } from "@/lib/validate";
 const groups = [
@@ -42,23 +43,49 @@ export function Qualifications({
     </details>
   );
 }
+export function Experience({ items }: { items: Position[] }) {
+  if (!items.length) return null;
+  return (
+    <section id="experience" className="block">
+      <h2>Work experience</h2>
+      {items.map((item, i) => (
+        <article className="mb-8" key={i}>
+          <h3>{item.role}</h3>
+          <p className="font-bold">
+            {item.organization} · {item.period}
+          </p>
+          <p>{item.summary}</p>
+        </article>
+      ))}
+    </section>
+  );
+}
 export default function Skills() {
   return (
-    <section className="block" id="skills">
-      <h2>Technical skills</h2>
-      <div className="grid gap-8 md:grid-cols-3">
-        {groups.map(({ Icon, title, skills, slug }) => (
-          <div key={title}>
-            <Icon className="mb-4" color="var(--accent)" />
-            <h3 className="text-2xl">
-              <a href={"/projects/" + slug + "/"}>{title}</a>
-            </h3>
-            <p>{skills}</p>
-          </div>
-        ))}
-      </div>
-      <Qualifications title="School and college" items={[]} />
-      <Qualifications title="Certifications" items={[]} />
-    </section>
+    <>
+      <section className="block" id="skills">
+        <h2>Technical skills</h2>
+        <div className="grid gap-8 md:grid-cols-3">
+          {groups.map(({ Icon, title, skills, slug }) => (
+            <div key={title}>
+              <Icon className="mb-4" color="var(--accent)" />
+              <h3 className="text-2xl">
+                <a href={"/projects/" + slug + "/"}>{title}</a>
+              </h3>
+              <p>{skills}</p>
+            </div>
+          ))}
+        </div>
+        <Qualifications
+          title="School and college"
+          items={background.schoolAndCollege}
+        />
+        <Qualifications
+          title="Certifications"
+          items={background.certifications}
+        />
+      </section>
+      <Experience items={background.positions} />
+    </>
   );
 }

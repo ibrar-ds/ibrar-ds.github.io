@@ -35,13 +35,15 @@ for (const route of [
     titles.add(doc.title);
   }
   if (route === "/") {
-    const variants = $('picture source[type="image/avif"]')[0]
-      .getAttribute("srcset")
-      .split(",");
-    assert.equal(variants.length, 3);
-    for (const variation of variants) {
-      const [file] = variation.trim().split(" ");
-      assert(readFileSync("out" + file).length < 100000, file);
+    for (const format of ["avif", "webp"]) {
+      const variants = $('picture source[type="image/' + format + '"]')[0]
+        .getAttribute("srcset")
+        .split(",");
+      assert.equal(variants.length, 3);
+      for (const variation of variants) {
+        const [file] = variation.trim().split(" ");
+        assert(readFileSync("out" + file).length < 100000, file);
+      }
     }
   }
   for (const el of $("[href],[src]")) {

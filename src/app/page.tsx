@@ -1,3 +1,4 @@
+import { background } from "@/content/background";
 import { meta, person } from "@/lib/seo";
 export const metadata = meta(
   "Ibrar Ahmad | Data Scientist",
@@ -51,6 +52,11 @@ export default function Home() {
             sizes="(max-width: 400px) 90vw, (max-width: 900px) 360px, 420px"
             srcSet="/ibrar-ahmad-480.avif 480w, /ibrar-ahmad-720.avif 720w, /ibrar-ahmad-960.avif 960w"
           />
+          <source
+            type="image/webp"
+            sizes="(max-width: 400px) 90vw, (max-width: 900px) 360px, 420px"
+            srcSet="/ibrar-ahmad-480.webp 480w, /ibrar-ahmad-720.webp 720w, /ibrar-ahmad-960.webp 960w"
+          />
           <Image
             src="/ibrar-ahmad-workspace.webp"
             width={1122}
@@ -75,7 +81,7 @@ export default function Home() {
       </section>
       <Skills />
       <Work />
-      <Contact cv />
+      <Contact cv email={background.email} />
     </div>
   );
 }

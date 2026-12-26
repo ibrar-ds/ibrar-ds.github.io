@@ -1,4 +1,5 @@
 import "./hero.css";
+import { links } from "@/content/nav";
 import "./globals.css";
 import Header from "@/components/Header";
 import { profile } from "@/content/profile";
@@ -15,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a tabIndex={0} className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Header links={links} />
         <main tabIndex={-1} id="main">
           {children}
         </main>

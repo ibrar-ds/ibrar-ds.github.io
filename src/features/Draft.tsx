@@ -14,7 +14,7 @@ export default function Draft({ email }: { email: string }) {
   const [status, set] = useState("");
   return (
     <form
-      className="grid gap-4 mt-5"
+      className="grid gap-4 min-w-0"
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
@@ -27,14 +27,23 @@ export default function Draft({ email }: { email: string }) {
     >
       <label>
         Subject
-        <input className="border block w-full" name="subject" required />
+        <input
+          className="border border-[var(--muted)] block w-full rounded-lg bg-[var(--card)] p-3"
+          name="subject"
+          required
+        />
       </label>
       <label>
         Message
-        <textarea className="border block w-full" name="message" required />
+        <textarea
+          className="border border-[var(--muted)] block w-full rounded-lg bg-[var(--card)] p-3"
+          name="message"
+          required
+        />
       </label>
-      <button className="btn">Open email app</button>
-      <span>{email}</span>
+      <p>Review the draft and send it from your email app.</p>
+      <button className="btn primary">Open email app</button>
+      <span className="wrap-anywhere">{email}</span>
       <button
         type="button"
         onClick={async () => {

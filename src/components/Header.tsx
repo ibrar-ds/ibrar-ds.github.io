@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { links } from "@/content/nav";
+
 function toggle() {
   const root = document.documentElement;
   const theme =
@@ -12,7 +12,7 @@ function toggle() {
     localStorage.setItem("theme", theme);
   } catch {}
 }
-export default function Header() {
+export default function Header({ links }: { links: string[] }) {
   const [open, set] = useState(false),
     [active, select] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
@@ -27,7 +27,7 @@ export default function Header() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [links]);
   return (
     <header
       onKeyDown={(e) => {
