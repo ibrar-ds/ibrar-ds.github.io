@@ -1,3 +1,4 @@
+import { CampusDemo, RetailDemo } from "@/features/Demos";
 import { meta } from "@/lib/seo";
 import "../../work.css";
 import Link from "next/link";
@@ -33,6 +34,8 @@ export default async function Case(props: Props) {
           ))}
         </dl>
       )}
+      {p.slug === "retainiq" && <RetailDemo />}
+      {p.slug === "smart-campus-agent" && <CampusDemo />}
       {Object.entries(p.sections).map(([k, v]) => (
         <section key={k}>
           <h2>{k}</h2>

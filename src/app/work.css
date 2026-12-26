@@ -69,3 +69,13 @@ h1,
 h3 {
   overflow-wrap: anywhere;
 }
+.demo {
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 18px;
+  background: var(--panel);
+  accent-color: var(--accent);
+}
+.demo [role="status"] {
+  font-weight: 600;
+  color: var(--ink);
+}

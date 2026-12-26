@@ -1,3 +1,4 @@
+import RouteMap from "@/components/RouteMap";
 import type { Project } from "@/lib/validate";
 import { ArrowUpRight } from "lucide-react";
 export default function Gallery({ items }: { items: Project[] }) {
@@ -18,10 +19,23 @@ export default function Gallery({ items }: { items: Project[] }) {
                 holdout.
               </p>
             )}
-            <a href={"/projects/" + p.slug + "/"}>
-              Read case study <ArrowUpRight size={18} />
-            </a>
+            <div className="flex flex-wrap gap-x-6">
+              <a href={"/projects/" + p.slug + "/"}>
+                Read case study <ArrowUpRight size={18} />
+              </a>
+              {["retainiq", "smart-campus-agent"].includes(p.slug) && (
+                <a href={"/projects/" + p.slug + "/#demo"}>
+                  Try demo <ArrowUpRight size={18} />
+                </a>
+              )}
+            </div>
           </div>
+          {p.slug === "smart-campus-agent" && (
+            <figure>
+              <figcaption>Illustrative route via Library · Cost 6</figcaption>
+              <RouteMap active={[0, 1]} />
+            </figure>
+          )}
           {p.metrics && (
             <figure>
               <figcaption>September 2011 holdout · Cutoff 0.50</figcaption>
