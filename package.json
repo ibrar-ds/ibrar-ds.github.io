@@ -7,7 +7,9 @@
     "build": "next build --webpack",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
-    "preview": "http-server out -p 4173 -a 127.0.0.1 -c-1"
+    "preview": "http-server out -p 4173 -a 127.0.0.1 -c-1",
+    "test": "vitest run tests/unit",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "next": "latest",
@@ -26,6 +28,13 @@
     "eslint-config-next": "latest",
     "tailwindcss": "latest",
     "@tailwindcss/postcss": "latest",
-    "http-server": "14.1.1"
+    "http-server": "14.1.1",
+    "vitest": "latest",
+    "jsdom": "latest",
+    "@testing-library/react": "latest",
+    "@testing-library/dom": "latest",
+    "@playwright/test": "latest",
+    "@axe-core/playwright": "latest",
+    "cheerio": "latest"
   }
 }

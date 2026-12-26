@@ -1,1 +1,9 @@
-export default function Home(){return <main><h1>Ibrar Ahmad</h1>Data Scientist</main>}
+import { profile } from "@/content/profile";
+export default function Home() {
+  return (
+    <main>
+      <h1>{profile.name}</h1>
+      {profile.role}
+    </main>
+  );
+}
